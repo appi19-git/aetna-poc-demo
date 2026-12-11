@@ -1,4 +1,5 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
+import { moveInstrumentation } from '../../scripts/ue-utils.js';
 
 const AUTOPLAY_DELAY = 6000;
 let carouselId = 0;
@@ -16,6 +17,7 @@ function optimizeImages(scope) {
       { media: '(min-width: 900px)', width: '2000' },
       { width: '900' },
     ]);
+    moveInstrumentation(img, optimized.querySelector('img'));
     img.closest('picture').replaceWith(optimized);
   });
 }
@@ -54,6 +56,7 @@ function setActive(block, index, announce = false) {
 
 function createSlide(row, index, total, id) {
   const slide = document.createElement('li');
+  moveInstrumentation(row, slide);
   slide.className = 'carousel-slide';
   slide.id = `carousel-${id}-slide-${index}`;
   slide.dataset.slideIndex = index;
@@ -79,6 +82,8 @@ function createSlide(row, index, total, id) {
   if (contentCells.length) {
     const content = document.createElement('div');
     content.className = 'carousel-slide-content';
+    // keep the editor's text field on the element that now holds the text
+    moveInstrumentation(contentCells[0], content);
     contentCells.forEach((cell) => {
       // A content cell might also carry the picture when there is a single cell
       if (!imageCell) {
