@@ -1,0 +1,53 @@
+{
+  "models": [
+    {
+      "id": "page-metadata",
+      "fields": [
+        {
+          "component": "text",
+          "name": "title",
+          "label": "Title"
+        },
+        {
+          "component": "text",
+          "name": "description",
+          "label": "Description",
+          "description": "Shown in search results. Keep it under 160 characters."
+        },
+        {
+          "component": "reference",
+          "name": "image",
+          "label": "Image"
+        },
+        {
+          "component": "select",
+          "name": "theme",
+          "label": "Site",
+          "description": "Selects the site's colors and fonts.",
+          "options": [
+            { "name": "Aetna State of Florida", "value": "florida" },
+            { "name": "TriNet Aetna", "value": "trinet" }
+          ]
+        },
+        {
+          "component": "text",
+          "name": "nav",
+          "label": "Header page",
+          "description": "Florida: /nav, TriNet: /trinet/nav"
+        },
+        {
+          "component": "text",
+          "name": "footer",
+          "label": "Footer page",
+          "description": "Florida: /footer, TriNet: /trinet/footer"
+        },
+        {
+          "component": "text",
+          "name": "robots",
+          "label": "Robots",
+          "description": "Index control via robots"
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,5 @@
+import { moveInstrumentation } from '../../scripts/ue-utils.js';
+
 /**
  * Hero block.
  * - base, article, hero-card: the picture and the content cell are lifted to the top
@@ -29,6 +31,8 @@ function decorateCallout(block) {
   content.className = 'hero-callout-content';
   cells.forEach((cell) => {
     if (cell.textContent.trim() || cell.querySelector('a, picture, img')) {
+      // keep the editor's text field on the element that now holds the text
+      if (!content.childNodes.length) moveInstrumentation(cell, content);
       content.append(...cell.childNodes);
     }
   });
@@ -57,7 +61,11 @@ function decorateDefault(block) {
   content.className = 'hero-content';
   [...block.querySelectorAll(':scope > div > div')].forEach((cell) => {
     if (cell.contains(picture)) picture.remove();
-    if (cell.textContent.trim() || cell.querySelector('a')) content.append(...cell.childNodes);
+    if (cell.textContent.trim() || cell.querySelector('a')) {
+      // keep the editor's text field on the element that now holds the text
+      if (!content.childNodes.length) moveInstrumentation(cell, content);
+      content.append(...cell.childNodes);
+    }
   });
 
   block.textContent = '';

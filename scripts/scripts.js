@@ -14,6 +14,7 @@ import {
   toCamelCase,
   toClassName,
 } from './aem.js';
+import { moveInstrumentation } from './ue-utils.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
@@ -188,6 +189,22 @@ function decorateIconTokens(main) {
 }
 
 /**
+ * In the Universal Editor (ue.da.live) default content arrives wrapped in
+ * <div class="richtext">, which the vendored decorateSections puts in a wrapper of its own.
+ * Turns that wrapper into a default-content-wrapper holding the content directly, and keeps
+ * the editor instrumentation on it. No-op outside the editor.
+ * @param {Element} main The main element
+ */
+function decorateRichtextWrappers(main) {
+  main.querySelectorAll(':scope > .section > div > div.richtext').forEach((richtext) => {
+    const wrapper = richtext.parentElement;
+    wrapper.classList.add('default-content-wrapper');
+    moveInstrumentation(richtext, wrapper);
+    richtext.replaceWith(...richtext.childNodes);
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -197,6 +214,7 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  decorateRichtextWrappers(main);
   decorateSectionMetadata(main);
   decorateBlocks(main);
   decorateButtons(main);
@@ -259,6 +277,11 @@ async function loadPage() {
   await loadEager(document);
   await loadLazy(document);
   loadDelayed();
+}
+
+// Universal Editor support (Document Authoring), before the page is decorated
+if (/\.(stage-ue|ue)\.da\.live$/.test(window.location.hostname)) {
+  await import(`${window.hlx.codeBasePath}/scripts/ue.js`).then(({ default: ue }) => ue());
 }
 
 loadPage();

@@ -1,0 +1,47 @@
+{
+  "definitions": [
+    {
+      "title": "Section",
+      "id": "section",
+      "plugins": {
+        "da": {
+          "unsafeHTML": "<div></div>"
+        }
+      },
+      "filter": "section",
+      "model": "section"
+    }
+  ],
+  "models": [
+    {
+      "id": "section",
+      "fields": [
+        {
+          "component": "multiselect",
+          "name": "style",
+          "label": "Style",
+          "options": [
+            { "name": "Purple", "value": "purple" },
+            { "name": "Light", "value": "light" },
+            { "name": "Highlight", "value": "highlight" },
+            { "name": "Centered", "value": "centered" }
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "section",
+      "components": [
+        "text",
+        "image",
+        "hero",
+        "cards",
+        "carousel",
+        "columns",
+        "fragment"
+      ]
+    }
+  ]
+}
